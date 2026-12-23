@@ -1,11 +1,15 @@
 ---
+import { img } from '../lib/img.js';
+import images from '../../content/images.js';
+const left = img(images.hero.left), right = img(images.hero.right);
+const frame = { x: 17, y: 28, width: 96, height: 86, preserveAspectRatio: 'xMidYMid slice' };
 const star = 'M20 0C22 13 27 18 40 20C27 22 22 27 20 40C18 27 13 22 0 20C13 18 18 13 20 0Z';
 const stars = [['l s1','#e4ee6a'],['l s2','#17181a'],['r s3','#c9ee6c'],['r s4','#ff5a45']];
 ---
 <div class="art" aria-hidden="true">
   {stars.map(([c, f]) => <svg class={c} viewBox="-2 -2 44 44"><path d={star} fill={f} stroke="#1456a0" stroke-width="1.500"/></svg>)}
-  <svg class="l card" viewBox="0 0 130 150"><rect x="5" y="14" width="120" height="130" fill="#fffdf8"/><rect x="17" y="28" width="96" height="86" fill="#e8eef6"/><g fill="none" stroke="#1456a0" stroke-width="2" stroke-linecap="round"><rect x="27" y="40" width="76" height="62" rx="4"/><path d="M27 54h76M50 54v48M60 68h32M60 80h24"/></g><path d="M20 130h50" stroke="#5c5d5e" stroke-width="2" stroke-dasharray="6 4"/><rect x="42" y="4" width="48" height="18" fill="#1456a0" transform="rotate(-4 66 13)"/></svg>
-  <svg class="r card" viewBox="0 0 130 150"><rect x="5" y="14" width="120" height="130" fill="#fffdf8"/><rect x="17" y="28" width="96" height="86" fill="#f4e9dc"/><g fill="none" stroke="#17181a" stroke-width="2" stroke-linejoin="round"><rect x="28" y="44" width="30" height="20" rx="3"/><rect x="74" y="78" width="28" height="20" rx="3"/><path d="M58 54h30v24"/></g><path d="M38 78l20 9-9 3-3 9z" fill="#ff5a45"/><path d="M20 130h38" stroke="#5c5d5e" stroke-width="2" stroke-dasharray="6 4"/><rect x="42" y="4" width="48" height="18" fill="#d93025" transform="rotate(5 66 13)"/></svg>
+  <svg class="l card" viewBox="0 0 130 150"><rect x="5" y="14" width="120" height="130" fill="#fffdf8"/><rect x="17" y="28" width="96" height="86" fill="#e8eef6"/>{left ? <image href={left} {...frame} /> : <Fragment><g fill="none" stroke="#1456a0" stroke-width="2" stroke-linecap="round"><rect x="27" y="40" width="76" height="62" rx="4"/><path d="M27 54h76M50 54v48M60 68h32M60 80h24"/></g></Fragment>}<path d="M20 130h50" stroke="#5c5d5e" stroke-width="2" stroke-dasharray="6 4"/><rect x="42" y="4" width="48" height="18" fill="#1456a0" transform="rotate(-4 66 13)"/></svg>
+  <svg class="r card" viewBox="0 0 130 150"><rect x="5" y="14" width="120" height="130" fill="#fffdf8"/><rect x="17" y="28" width="96" height="86" fill="#f4e9dc"/>{right ? <image href={right} {...frame} /> : <Fragment><g fill="none" stroke="#17181a" stroke-width="2" stroke-linejoin="round"><rect x="28" y="44" width="30" height="20" rx="3"/><rect x="74" y="78" width="28" height="20" rx="3"/><path d="M58 54h30v24"/></g><path d="M38 78l20 9-9 3-3 9z" fill="#ff5a45"/></Fragment>}<path d="M20 130h38" stroke="#5c5d5e" stroke-width="2" stroke-dasharray="6 4"/><rect x="42" y="4" width="48" height="18" fill="#d93025" transform="rotate(5 66 13)"/></svg>
 </div>
 <style is:global>
 html{overflow-x:clip}

@@ -1,0 +1,17 @@
+---
+import Shot from './Shot.astro';
+const { d, n, slug, start = 0 } = Astro.props;
+const num = String(n + 1).padStart(2, '0');
+const tabs = [['Draft 1', d.draft1, 'worry'], ['Draft 2', d.draft2, 'worry'], ['Final Design', d.final, 'celebrate']];
+---
+<article class="decision" id={`decision-${num}`}>
+  <p class="label">Decision {num}</p>
+  <h3>{d.title}</h3>
+  <p class="tag">{d.context}</p>
+  <h4>The Problem</h4><p>{d.problem}</p>
+  <h4>Before Design</h4>
+  <Shot slug={slug} image={d.before} label={`Decision ${num} before design`} />
+  <h4>Decisions</h4>
+  <div role="tablist" aria-label={`Decision ${num} designs`}>{tabs.map(([t, , fx], i) => <button role="tab" id={`d${n}-t${i}`} aria-controls={`d${n}-p${i}`} aria-selected={String(i === start)} tabindex={i === start ? 0 : -1} data-effect={fx}>{t}{tabs[i][1].label && <small>{tabs[i][1].label}</small>}</button>)}</div>
+  {tabs.map(([t, image], i) => <div role="tabpanel" id={`d${n}-p${i}`} aria-labelledby={`d${n}-t${i}`} hidden={i !== start}><Shot slug={slug} image={image} label={`Decision ${num} ${t}`} /></div>)}
+</article>

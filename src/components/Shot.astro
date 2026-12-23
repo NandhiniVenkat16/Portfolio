@@ -1,0 +1,11 @@
+---
+import { img } from '../lib/img.js';
+import Icon from './Icon.astro';
+const { slug, image, label } = Astro.props;
+// image is either { file } relative to the project folder, or { src, alt, caption } with a path inside /assets.
+const url = img(image?.src ?? (image?.file ? `projects/${slug}/${image.file}` : ''));
+---
+<figure>
+  <button class="shot" data-zoom data-cur="Zoom" aria-label={`Enlarge ${label}`}>{url ? <img src={url} alt={image.alt} loading="lazy" /> : <><Icon n="layout-panel-top" />TODO: {label} image</>}</button>
+  <figcaption>{image?.caption}</figcaption>
+</figure>

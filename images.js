@@ -1,7 +1,7 @@
 // Every path is inside /assets. Add a file with that name, or change the path here.
 // A missing file shows a placeholder. "original" is the filename used in your old HTML page.
 export default {
-  "profile": "images/profile.webp",
+  "profile": "images/WhatsApp Image 2026-12-23 at 3.43.02 PM.jpeg",
   "hero": {
     "left": "images/hero/photo-left.jpg",
     "right": "images/hero/photo-right.jpg"
