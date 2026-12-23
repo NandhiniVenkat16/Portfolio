@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Career from '../components/Career.astro';
+import pdf from '../../assets/resume/resume.pdf?url';
+const skills = { Design: 'User research, user flows, information architecture, wireframing, prototyping, responsive design, usability testing, motion design', Collaboration: 'B2B workflows, design handoff, cross-functional collaboration', 'AI and code': 'Claude, Cursor, Lovable, Figma AI, HTML, CSS, JavaScript', Tools: 'Figma, FigJam, Framer, Jira, Photoshop, Illustrator, After Effects', Education: 'BSc Information Technology, 2020 to 2023. Foundations of UX Design, Coursera.' };
+---
+<Base title="Experience"><h1>A career in <em>complex products</em></h1><a class="link" href={pdf} download="Nandhini-Venkat-Resume.pdf">Download resume</a><Career />
+<section><h2>Skills and education</h2>{Object.entries(skills).map(([k, v]) => <div class="row"><p class="label">{k}</p><p>{v}</p></div>)}</section></Base>

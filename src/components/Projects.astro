@@ -1,0 +1,9 @@
+---
+import F from './ProjectFeature.astro';
+import site from '../../content/site.js';
+import projects from '../../content/projects.js';
+const { independent = false } = Astro.props;
+---
+<section><h2>{independent ? 'Independent development' : 'Selected work'}</h2>
+{independent && <p style="margin-bottom:32px">A product of my own, taken from idea to deployment with AI-assisted development. <a href={site.oncue} target="_blank" rel="noopener">Visit the live product</a></p>}
+{projects.filter(p => !!p.independent === independent).map(p => <F p={p} />)}</section>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import site from '../../content/site.js';
+---
+<Base title="Contact"><section><h1>Have a workflow<br />worth untangling?</h1><p class="tag">I’d be glad to hear about your product or your team.</p>
+<div class="row"><h3>Email</h3><div class="actions"><a href={`mailto:${site.email}`} style="overflow-wrap:anywhere">{site.email}</a><button class="link" data-mail={site.email} style="border:0;background:none;cursor:pointer"><Icon n="mail" /><span role="status">Copy email</span></button></div></div>
+<div class="row"><h3>LinkedIn</h3><a href={site.linkedin} target="_blank" rel="noopener">linkedin.com/in/nandhinivenkat</a></div></section></Base>
+<script>
+const b=document.querySelector<HTMLButtonElement>('[data-mail]')!;
+b.onclick=()=>navigator.clipboard.writeText(b.dataset.mail!).then(()=>b.querySelector('[role=status]')!.textContent='Email copied').catch(()=>location.href='mailto:'+b.dataset.mail);
+</script>

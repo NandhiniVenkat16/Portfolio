@@ -1,0 +1,4 @@
+---
+const all = import.meta.glob('/node_modules/lucide-static/icons/{house,briefcase,file-text,mail,notebook-pen,compass,users,layout-panel-top,component,sparkles,arrow-right,chevron-left,chevron-right,x,download,external-link,folder-open}.svg', { query: '?raw', import: 'default', eager: true });
+---
+<span class="ic" aria-hidden="true" set:html={all[`/node_modules/lucide-static/icons/${Astro.props.n}.svg`]} />

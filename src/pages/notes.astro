@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import notes from '../../content/notes.js';
+import site from '../../content/site.js';
+---
+<Base title="Notes"><div><div><h1>Design<br />notes</h1></div><div>
+{notes.map(n => <div class="row"><p class="label">{n.date}</p><div><h3>{n.title}</h3><p>{n.excerpt}</p><p class="label">{n.tags?.join(', ')}</p><a href={n.url} target="_blank" rel="noopener">View LinkedIn post</a></div></div>)}
+{!notes.length && <><p class="tag">No notes are listed here yet. My posts are on LinkedIn.</p><a class="link" href={site.linkedin} target="_blank" rel="noopener"><Icon n="external-link" />Visit LinkedIn</a></>}
+</div></div></Base>

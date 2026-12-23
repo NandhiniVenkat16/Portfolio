@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+const { s, n, slug } = Astro.props;
+const files = import.meta.glob('/assets/projects/**/*.{png,jpg,jpeg,webp}', { eager: true });
+const src = (file) => { const m = files[`/assets/projects/${slug}/${file}`]; if (!m) throw new Error(`Missing image: ${slug}/${file}`); return m.default.src; };
+if (!s.tabs?.length) throw new Error(`${slug}: "${s.heading}" needs at least one tab`);
+if (s.requireFinal && s.tabs.filter(t => t.effect === 'celebrate').length !== 1) throw new Error(`${slug}: "${s.heading}" needs exactly one Final Design tab`);
+---
+<section class="tabsec" id={n ? `iterations-${n + 1}` : 'iterations'}>
+  <h2>{s.heading}</h2>
+  <div role="tablist" aria-label={s.heading}>{s.tabs.map((t, i) => <button role="tab" id={`s${n}-t${i}`} aria-controls={`s${n}-p${i}`} aria-selected={String(i === 0)} tabindex={i ? -1 : 0} data-effect={t.effect}>{t.label}</button>)}</div>
+  {s.tabs.map((t, i) => { const shots = t.shots?.length ? t.shots : [{}, {}]; return (
+    <div role="tabpanel" id={`s${n}-p${i}`} aria-labelledby={`s${n}-t${i}`} hidden={i > 0}>
+      <div class="gal"><button class="prev" aria-label="Previous screenshot"><Icon n="chevron-left" /></button>
+        <div>{shots.map((x, j) => <button class="shot slide" hidden={j > 0} data-cur="Zoom" aria-label={`Enlarge ${t.label} screenshot ${j + 1}`}>{x.file ? <img src={src(x.file)} alt={x.alt} loading="lazy" /> : <><Icon n="layout-panel-top" />TODO: {t.label} screenshot {j + 1}</>}{x.caption && <small>{x.caption}</small>}</button>)}</div>
+        <button class="next" aria-label="Next screenshot"><Icon n="chevron-right" /></button></div>
+      <div class="dots">{shots.map((_, j) => <button aria-label={`Screenshot ${j + 1}`} aria-current={String(j === 0)}></button>)}</div>
+      {Object.entries(t.content ?? {}).map(([h, v]) => <div class="row"><h3>{h}</h3><p>{v}</p></div>)}
+    </div>); })}
+</section>
+evron-left" /></button>
+            <div>{shots.map((s, j) => <button class="shot slide" hidden={j > 0} data-cur="Zoom" aria-label={`Enlarge ${n} screenshot ${j + 1}`}>{s.file ? <img src={src(s)} alt={s.alt} loading="lazy" /> : <><Icon n="layout-panel-top" />TODO: {n} screenshot {j + 1}</>}{s.caption && <small>{s.caption}</small>}</button>)}</div>
+            <button class="next" aria-label="Next screenshot"><Icon n="chevron-right" /></button></div>
+          <div class="dots">{shots.map((_, j) => <button aria-label={`Screenshot ${j + 1}`} aria-current={String(j === 0)}></button>)}</div>
+          {Object.entries(d).filter(([h]) => h !== 'shots').map(([h, t]) => <div class="row"><h3>{h}</h3><p>{t}</p></div>)}
+        </div>); })}
+    </section>
+  ) : (
+    <section id={k}><h2>{title}</h2>{k === 'outcomes' ? <div class="metrics">{p.outcomes.map(o => <div><b>{o.value}</b>{o.label}</div>)}</div> : Object.entries(p[k]).map(([h, t]) => <div class="row"><h3>{h}</h3><p>{t}</p></div>)}</section>
+  ))}
+  <a href={p.independent ? '/independent' : '/work'}>Back</a>
+  <dialog><button aria-label="Close preview"><Icon n="x" /></button><div></div></dialog>
+</Base>
+<script src="../scripts/case.js"></script>
+<style is:global>
+[role=tablist]{display:flex;justify-content:center;margin-bottom:32px;overflow-x:auto;justify-content:safe center}
+:where(.tabsec,dialog) button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+[role=tab]{padding:10px 20px;border-bottom:2px solid var(--line);color:var(--body);white-space:nowrap;transition:.25s}[aria-selected=true][role=tab]{color:var(--ink);border-color:var(--accent)}
+[role=tabpanel]:not([hidden]){animation:in .25s}@keyframes in{from{opacity:0}}
+.gal{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}.gal>button{height:44px;display:grid;place-items:center}
+.slide{color:var(--body);background:#fff;border:1px solid var(--line)}.slide[hidden]{display:none}
+.dots{display:flex;justify-content:center;margin-block:12px 28px}.dots button{width:28px;height:28px}.dots button::after{content:'';display:block;margin:auto;width:8px;height:8px;border-radius:9px;background:var(--line)}.dots [aria-current=true]::after{background:var(--accent)}
+dialog{margin:auto;width:94vw;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px}dialog::backdrop{background:#17181acc}dialog>button{display:block;margin-left:auto;padding:8px}
+</style>

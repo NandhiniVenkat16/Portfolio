@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import TabSection from './TabSection.astro';
+import Icon from './Icon.astro';
+const { p } = Astro.props;
+const parts = [['overview','Overview'],['problem','Problem'],['approach','Approach'],['iterations','Iterations'],['rejected','Rejected alternatives'],['outcomes','Outcomes'],['learnings','Learnings']].filter(([k]) => k === 'iterations' || (p[k] && Object.keys(p[k]).length));
+---
+<Base title={p.title} description={p.summary}>
+  <header><p class="label">{p.independent ? 'Independent development' : p.domain}</p><h1>{p.title}</h1><p class="tag">{p.tagline}</p><p class="tag">{p.summary}</p><p class="label">{[p.domain, ...p.platform].join(', ')}</p></header>
+  {parts.map(([k, title]) => k === 'iterations' ? (
+    <>{p.tabSections.map((s, n) => <TabSection s={s} n={n} slug={p.slug} />)}</>
+  ) : (
+    <section id={k}><h2>{title}</h2>{k === 'outcomes' ? <div class="metrics">{p.outcomes.map(o => <div><b>{o.value}</b>{o.label}</div>)}</div> : Object.entries(p[k]).map(([h, t]) => <div class="row"><h3>{h}</h3><p>{t}</p></div>)}</section>
+  ))}
+  <a href={p.independent ? '/independent' : '/work'}>Back</a>
+  <dialog><button aria-label="Close preview"><Icon n="x" /></button><div></div></dialog>
+</Base>
+<script src="../scripts/case.js"></script>

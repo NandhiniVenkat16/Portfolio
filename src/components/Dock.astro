@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import site from '../../content/site.js';
+import oncue from '../../assets/images/oncue.webp?url';
+const path = Astro.url.pathname;
+const items = [['Home','/','house'],['Work','/work','briefcase'],['Independent Development','/independent','sparkles'],['Experience','/experience','file-text'],['Contact','/contact','mail']];
+---
+<nav class="dock" aria-label="Main">
+  {items.map(([l, h, i]) => <a href={h} aria-label={l} aria-current={(h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined}><Icon n={i} /><span class="tip">{l}</span></a>)}
+  <hr />
+  <a href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v6M8 7.500v.01M12 17v-6m0 2.500c0-3.500 5-3.500 5 0V17"/></svg></span><span class="tip">LinkedIn</span></a>
+  <a href={site.oncue} target="_blank" rel="noopener" aria-label="OnCue live product" class="brand"><img src={oncue} alt="" width="68" height="29" /><span class="tip">OnCue</span></a>
+</nav>
+<style>
+.dock{position:fixed;z-index:10;left:0;right:0;margin:auto;width:max-content;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:#ffffff99;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid #17181a1a;box-shadow:0 10px 30px #17181a1f,inset 0 1px #fff}
+a{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#3d3e40;transition:background .2s,color .2s}
+a:hover{background:#17181a0d}a[aria-current]{background:var(--ink);color:#fff}
+a.brand{width:78px;border-radius:99px}.brand img{width:68px;height:auto}
+hr{width:1px;height:22px;border:0;background:#17181a26;margin-inline:2px}
+.tip{position:absolute;bottom:calc(100% + 14px);white-space:nowrap;padding:2px 10px;border-radius:6px;background:var(--ink);color:#fff;font:12px/22px var(--mono);opacity:0;pointer-events:none}
+a:hover .tip,a:focus-visible .tip{opacity:1}
+@media(max-width:420px){a{width:40px;height:40px}.dock{gap:1px;padding:4px}a.brand{width:64px}.brand img{width:58px}}
+@media(max-width:360px){a{width:36px}a.brand{width:60px}.brand img{width:54px}}
+</style>
