@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import site from '../../content/site.js';
-import oncue from '../../assets/images/oncue_logo_no_tagline.png?url';
+import oncue from '../../assets/images/oncue.webp?url';
 const path = Astro.url.pathname;
 const items = [['Home','/','house'],['Work','/work','briefcase'],['Independent Development','/independent','sparkles'],['Experience','/experience','file-text'],['Contact','/contact','mail']];
 ---
@@ -21,4 +21,66 @@ hr{width:1px;height:22px;border:0;background:#17181a26;margin-inline:2px}
 a:hover .tip,a:focus-visible .tip{opacity:1}
 @media(max-width:420px){a{width:40px;height:40px}.dock{gap:1px;padding:4px}a.brand{width:64px}.brand img{width:58px}}
 @media(max-width:360px){a{width:36px}a.brand{width:60px}.brand img{width:54px}}
+/* Animated pink, magenta and purple gradient border */
+.dock {
+  isolation: isolate;
+}
+
+@property --turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.dock::before,
+.dock::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--turn),
+    transparent 0deg 250deg,
+    #7303c0 265deg,
+    #ec38bc 278deg,
+    #fdeff9 286deg,
+    #fff 290deg,
+    #ec38bc 298deg,
+    #7303c0 310deg,
+    transparent 325deg 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: turn 6s linear infinite;
+}
+
+.dock::before {
+  inset: -1px;
+  padding: 1.5px;
+  z-index: 1;
+}
+
+.dock::after {
+  inset: -2px;
+  padding: 2px;
+  filter: blur(4px);
+  opacity: 0.25;
+  z-index: -1;
+}
+
+@keyframes turn {
+  to {
+    --turn: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock::before,
+  .dock::after {
+    animation: none;
+  }
+}
 </style>

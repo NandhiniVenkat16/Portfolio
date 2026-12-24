@@ -1,188 +1,202 @@
-// Text extracted from your Case-study1.html. Images are set in content/images.js.
+// Case study text. Images are set in content/images.js.
 export default {
-  "title": "3x Faster Approvals, 70% Fewer Follow-Ups: A Home Construction App Redesign",
-  "live": {
-    "label": "VIEW LIVE SITE",
-    "url": "https://play.google.com/store/apps/details?id=com.buildx.homes&hl=en_IN"
-  },
-  "description": "One app for approvals, tickets, change requests and payments, replacing endless calls, emails and WhatsApp chases.",
+  "label": "Case Study 01",
+  "title": "3x Faster Approvals, 70% Fewer Follow-Ups: Designing Document Approvals Nobody Has to Chase",
+  "description": "An enterprise document dashboard that shows who holds a file, who did what, and who is next, so approvals stop depending on chasing.",
   "meta": {
     "Role": [
-      "Lead UI/UX Designer"
+      "Lead Product Designer"
     ],
     "Domain": [
-      "B2B2C"
+      "B2B | Enterprise"
     ],
     "Team": [
-      "1 Lead UI/UX Designer (me), 2 Product Managers, 5 Developers, 2 QA Engineers",
-      "Stakeholder: VP of Product"
+      "1 Product designer, 3 developers, 1 PM, 2 QA, Stakeholders"
     ],
-    "Timeline": [
-      "3 Months (2026)"
+    "Year": [
+      "2025"
     ]
   },
   "problem": {
-    "quote": "\"The existing mobile app was just a resized website. Homeowners had to use a laptop to access the features that mattered, and fell back on calls and WhatsApp for everything else.\""
+    "text": "A home construction company ran document approvals for quotations, site maps, and drawings over WhatsApp, email, and calls. The existing web app had no structured way to organise documents or their approvals.\n\n-> And nobody could answer four simple questions:\n-> Who has the document right now?\n-> Who did what, and when?\n-> Who approved or rejected it, and why?\n-> Am I the second approver?\n\nEvery unanswered question meant a follow-up call. Every delayed review pushed the construction schedule and the estimated date, created cost variance, and left homeowners confused and losing trust"
   },
   "process": {
-    "intro": "I followed an iterative, end-to-end product design process, transforming the existing homeowner web experience into a dedicated mobile application.",
     "steps": [
       {
-        "title": "Discover & Understand",
-        "text": "Aligned with the VP of Product, project managers, and internal teams to understand business goals, homeowner needs, and requirements for a dedicated mobile experience."
+        "number": "01",
+        "title": "Understand",
+        "text": "Met stakeholders and mapped the sequential approval flow."
       },
       {
-        "title": "Map & Structure",
-        "text": "Studied the existing homeowner web panel, mapped key workflows, and translated requirements into mobile-first user flows and wireframes."
+        "number": "02",
+        "title": "Compare & Ideate",
+        "text": "Reviewed how Change Request and Raise Ticket handled approvals, and found they didn't fit a multi-approver flow."
       },
       {
-        "title": "Design & Validate",
-        "text": "Presented wireframes for stakeholder review, translated approved structures into high-fidelity interfaces, and incorporated feedback through two rounds of design iterations."
+        "number": "03",
+        "title": "Design",
+        "text": "Combined document preview, actions, and comments into one timeline for multi-approver workflows."
       },
       {
-        "title": "Refine & Iterate",
-        "text": "Incorporated stakeholder feedback through multiple rounds of design iterations, revisiting layouts, interactions, and usability decisions to improve each screen and workflow."
-      },
-      {
-        "title": "Finalize & Deliver",
-        "text": "Consolidated approved designs, maintained consistency across all 67+ screens, and prepared interactive prototypes and design specifications for developer handoff."
+        "number": "04",
+        "title": "Handoff",
+        "text": "Collaborated with developers to implement approval states, version history, and sharing rules."
       }
     ]
   },
   "stories": [
     {
-      "title": "From Project Overview to an Actionable Dashboard",
-      "context": "Transforming a milestone-focused dashboard into a space that surfaces what needs the homeowner's attention.",
-      "problem": "Traders needed to see 4 different market indicators at once, but screen real estate was limited and overlapping windows caused confusion during peak volatility.",
+      "title": "Naming the owner in the status",
+      "context": "A document is delayed. Who do you call?",
+      "problem": "Documents and approvals lived entirely in WhatsApp and email, outside the product. Nobody could see a document's status or who was holding it without asking.",
+      "beforeHeading": "Before Design 01",
+      "start": 0,
       "before": {
         "image": "decision-1-before",
-        "caption": "Legacy system used uncontrolled windows that occluded critical order data."
+        "caption": "Approvals ran through WhatsApp and email. Nobody could see a document's status or who was holding it without asking."
       },
       "draft1": {
         "image": "decision-1-draft1",
-        "caption": "V1 used modals, which blocked the background data and broke the workflow.",
-        "label": "Modal"
+        "caption": "Who has it?",
+        "tab": "Draft 1"
       },
       "draft2": {
         "image": "decision-1-draft2",
-        "caption": "V2 used a 50/50 split, but it forced unnecessary scrolling on smaller monitors.",
-        "label": "Split"
+        "caption": "",
+        "tab": "Draft 2"
       },
       "final": {
         "image": "decision-1-final",
-        "caption": "The final solution used a \"Snapping Tile\" system that allows for persistent visibility of 4 widgets.",
-        "label": "Tiled"
+        "caption": "",
+        "tab": "Final design"
       }
     },
     {
-      "title": "Semantic Color Standards",
-      "context": "Reducing cognitive load through consistent chromatic feedback.",
-      "problem": "Red and Green were used inconsistently across modules, confusing traders during flash crashes where every millisecond counts.",
+      "title": "Telling approvers where they stand in the chain",
+      "context": "Alex opens his dashboard and sees a document marked \"Pending with Tom.\" Why is it in his list at all, and is he next",
+      "problem": "Admin assigns all approvers upfront, a document appears in every approver's dashboard from day one. My first attempt was a \"View Approvers\" option in each row's action menu that listed the names.",
+      "beforeHeading": "Before Design 02",
+      "start": 2,
       "before": {
         "image": "decision-2-before",
-        "caption": "Legacy colors lacked sufficient contrast and accessibility for color-blind users."
+        "caption": "Am I the second approver?"
       },
       "draft1": {
         "image": "decision-2-draft1",
-        "caption": "V1 used high saturation, which caused massive eye fatigue after 1 hour of use.",
-        "label": "High Sat"
+        "caption": "",
+        "tab": "Draft 1"
       },
       "draft2": {
         "image": "decision-2-draft2",
-        "caption": "V2 used shapes only, which was too slow for traders used to color detection.",
-        "label": "Shapes"
+        "caption": "",
+        "tab": "Draft 2"
       },
       "final": {
         "image": "decision-2-final",
-        "caption": "Final used muted semantic tones with icon reinforcement for high accessibility.",
-        "label": "Accessible"
+        "caption": "Tag shown in both the approvers list and the comment timeline",
+        "tab": "Final design"
       }
     },
     {
-      "title": "Data Filtering Logic",
-      "context": "Refining complex queries into a natural language interface.",
-      "problem": "Advanced traders were spending 45 seconds on average just to filter market history by asset type and volume.",
+      "title": "One Timeline for the document, the conversation, and the decision",
+      "context": "When an approver rejects a document, where does the reason go",
+      "problem": "The initial design here would have put the mandatory rejection reason in two places, next to a separate comments feature, and forced approvers to leave the document to act on it",
+      "beforeHeading": "Before Design 03",
+      "start": 2,
       "before": {
         "image": "decision-3-before",
-        "caption": "30+ checkboxes and dropdowns cluttered the header area."
+        "caption": "A rejection reason had to be recorded in both View History and Comments. After, the document preview, the action, and the reason all sit in one timeline, with the reason directly under the rejection."
       },
       "draft1": {
         "image": "decision-3-draft1",
-        "caption": "Sidebar used too much horizontal space, reducing chart width.",
-        "label": "Sidebar"
+        "caption": "",
+        "tab": "Draft 1"
       },
       "draft2": {
         "image": "decision-3-draft2",
-        "caption": "Tags were visually messy and didn't support boolean \"NOT\" queries.",
-        "label": "Tags"
+        "caption": "",
+        "tab": "Draft 2"
       },
       "final": {
         "image": "decision-3-final",
-        "caption": "Command bar allows traders to type \"BTC vol > 500\" for instant results.",
-        "label": "Command"
+        "caption": "Rejecting opens a mandatory reason field, and the reason lands directly under the rejection as a comment (rejected at 12:00, reason at 12:01).",
+        "tab": "Final design"
       }
     },
     {
-      "title": "Mobile Charting Interactions",
-      "context": "Adapting precise desktop controls for clumsy touch gestures.",
-      "problem": "Traders couldn't effectively set limit orders on mobile because the crosshair was blocked by their thumb.",
+      "title": "Designing for the rejection loop",
+      "context": "A document comes back as v3. The approver opening it has many questions before they can decide",
+      "problem": "If the homeowner rejects, the whole chain restarts from Approver 1. Each new file replaced the old one, and the earlier comments, reasons, and approvals went with it. Approvers reviewing a revised document had nothing to compare it against.",
+      "beforeHeading": "Before Design 04",
+      "start": 2,
       "before": {
         "image": "decision-4-before",
-        "caption": "Direct touch led to 20% mis-taps on the price axis."
+        "caption": "Each new file replaced the old one, and the earlier comments, reasons, and approvals went with it. Approvers reviewing a revised document had nothing to compare it against."
       },
       "draft1": {
         "image": "decision-4-draft1",
-        "caption": "Steppers were too slow for fast-moving markets.",
-        "label": "Steppers"
+        "caption": "",
+        "tab": "Draft 1"
       },
       "draft2": {
         "image": "decision-4-draft2",
-        "caption": "Joystick lacked the haptic feedback needed for precision.",
-        "label": "Joysticks"
+        "caption": "",
+        "tab": "Draft 2"
       },
       "final": {
         "image": "decision-4-final",
-        "caption": "The Offset Cursor puts the indicator 40px above the finger for full visibility.",
-        "label": "Offset"
+        "caption": "Only the current version is actionable. Older versions are read-only, so no one can approve a superseded file and the audit trail stays intact.",
+        "tab": "Final design"
       }
     },
     {
-      "title": "Notification Tiering System",
-      "context": "Distinguishing market noise from critical execution alerts.",
-      "problem": "Traders were missing actual fill orders because they were buried under hundreds of social price alerts.",
+      "title": "The Deadline and the Alert",
+      "context": "A document is due on Saturday. It's Thursday. Does the person holding it even know it's their turn?",
+      "problem": "Every document gets a due date at upload, shown beside its status in the dashboard, and each approver is notified the moment it reaches their turn. Approvals keep moving without anyone chasing.",
+      "beforeHeading": "Before Design 05",
+      "start": 2,
       "before": {
         "image": "decision-5-before",
-        "caption": "One single bell icon for all 500+ daily notifications."
+        "caption": "Each approver found out by being chased, and chasing is where the delays came from."
       },
       "draft1": {
         "image": "decision-5-draft1",
-        "caption": "Folders required too much manual sorting and management.",
-        "label": "Folders"
+        "caption": "",
+        "tab": "Draft 1"
       },
       "draft2": {
         "image": "decision-5-draft2",
-        "caption": "Removing social alerts led to users leaving the app for news.",
-        "label": "Desktop Only"
+        "caption": "",
+        "tab": "Draft 2"
       },
       "final": {
         "image": "decision-5-final",
-        "caption": "Final used 3 tiers (Critical, Insight, Update) with unique sound signatures.",
-        "label": "Tiers"
+        "caption": "Due date shown in the dashboard table.",
+        "tab": "Final design"
       }
     }
   ],
   "outcomes": [
     {
-      "value": "-12%",
-      "label": "Reduction in execution errors recorded during the first 3 months post-launch."
+      "value": "95%",
+      "label": "SLA compliance",
+      "detail": "Share of documents finished by the deadline"
     },
     {
-      "value": "+40%",
-      "label": "Increase in NPS score among the 'Expert' user segment."
+      "value": "1.5 days",
+      "label": "Approval cycle time",
+      "detail": "Elapsed time from upload to the last sign-off"
     },
     {
-      "value": "2x",
-      "label": "Faster completion time for core portfolio rebalancing tasks."
+      "value": "80%",
+      "label": "FEWER Follow-up rate",
+      "detail": "Status questions per document or per week"
     }
-  ]
+  ],
+  "headings": {
+    "process": "The Process",
+    "stories": "Decision Stories",
+    "outcome": "Overall Outcome",
+    "storyProblem": "Problem"
+  }
 };

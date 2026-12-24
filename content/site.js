@@ -3,7 +3,7 @@ export default {
   name: 'Nandhini Venkatachalam',
   role: 'AI-first Product Designer',
   // *stars* mark the italic serif words
-  headline: 'I’m Nandhini. A Product Designer who brings *clarity to complex workflows*, designs *with AI*, and takes ideas *into code*.',
+  headline: 'I’m Nandhini Venkat, a Product Designer who brings *clarity to complex workflows*, designs *with AI*, and takes ideas *into code*.',
   intro: 'Most recently a UI/UX Designer at Apoxeo Solutions.',
   focus: 'Designing enterprise SaaS, complex digital experiences and AI-first products across web, mobile and kiosk.',
   oncue: 'https://oncue.hysh.workers.dev/',

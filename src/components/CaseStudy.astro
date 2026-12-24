@@ -1,5 +1,6 @@
 ---
 import images from '../../content/images.js';
+import { img } from '../lib/img.js';
 import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
 import DecisionStory from './DecisionStory.astro';
@@ -9,7 +10,7 @@ const { p } = Astro.props;
 const studies = import.meta.glob('../../content/case-studies/*.js', { eager: true, import: 'default' });
 const full = studies[`../../content/case-studies/${p.slug}.js`];
 const pic = (key, caption) => ({ src: images[p.slug]?.[key]?.file, alt: images[p.slug]?.[key]?.alt, caption });
-const fill = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v?.image ? { ...pic(v.image, v.caption), label: v.label } : v]));
+const fill = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v?.image ? { ...pic(v.image, v.caption), tab: v.tab } : v]));
 const cover = { src: images.covers[p.slug]?.file, alt: images.covers[p.slug]?.alt };
 const url = (x) => `/${x.independent ? 'independent' : 'work'}/${x.slug}`;
 const at = projects.findIndex(x => x.slug === p.slug);
@@ -19,15 +20,17 @@ const meta = { Role: p.intro.Role, Domain: p.domain, Team: p.intro.Team, Year: p
 <Base title={p.title} description={p.summary}>
 {full ? (<>
   <header>
-    <p class="label">Case study</p><h1 class="long">{full.title}</h1><p class="tag">{full.description}</p>
-    <a class="link" href={full.live.url} target="_blank" rel="noopener">{full.live.label} ↗</a>
+    <p class="label">{full.label ?? 'Case study'}</p><h1 class="long">{full.title}</h1><p class="tag">{full.description}</p>
+    {full.live && <a class="link" href={full.live.url} target="_blank" rel="noopener">{full.live.label} ↗</a>}
     <dl>{Object.entries(full.meta).map(([k, v]) => <div><dt class="label">{k}</dt>{v.map(x => <dd>{x}</dd>)}</div>)}</dl>
   </header>
   <div class="cover"><Shot slug={p.slug} image={cover} label="cover" /></div>
-  <section><h2>The Problem</h2><Shot slug={p.slug} image={pic('problem')} label="problem" /><blockquote class="tag">“{full.problem.quote.replace(/^"|"$/g, '')}”</blockquote></section>
-  <section><h2>What I Did</h2><p class="intro">{full.process.intro}</p>{full.process.steps.map(x => <div class="row"><h3>{x.title}</h3><p>{x.text}</p></div>)}</section>
-  <section><h2>Design Decision Stories</h2>{full.stories.map((d, n) => <DecisionStory d={fill(d)} n={n} slug={p.slug} start={2} />)}</section>
-  <section><h2>The Final Outcome</h2><div class="metrics">{full.outcomes.map(o => <div><b>{o.value}</b><p>{o.label}</p></div>)}</div></section>
+  <section><h2>The Problem</h2>
+    {full.problem.quote ? <><Shot slug={p.slug} image={pic('problem')} label="problem" /><blockquote class="tag">“{full.problem.quote.replace(/^"|"$/g, '')}”</blockquote></> : <><p class="pre">{full.problem.text}</p>{images[p.slug]?.problem && img(images[p.slug].problem.file) && <div class="cover"><Shot slug={p.slug} image={pic('problem')} label="problem" /></div>}</>}
+  </section>
+  <section><h2>{full.headings?.process ?? 'What I Did'}</h2>{full.process.intro && <p class="intro">{full.process.intro}</p>}{full.process.steps.map(x => <div class="row"><h3>{x.number && <span class="label">{x.number}</span>}{x.title}</h3><p>{x.text}</p></div>)}</section>
+  <section><h2>{full.headings?.stories ?? 'Design Decision Stories'}</h2>{full.stories.map((d, n) => <DecisionStory d={fill(d)} n={n} slug={p.slug} start={full.start ?? 2} problemHeading={full.headings?.storyProblem} />)}</section>
+  <section><h2>{full.headings?.outcome ?? 'The Final Outcome'}</h2><div class="metrics">{full.outcomes.map(o => <div><b>{o.value}</b><p>{o.label}</p>{o.detail && <p>{o.detail}</p>}</div>)}</div></section>
 </>) : (<>
   <header>
     <p class="label">{p.independent ? 'Independent development' : 'Case study'}</p>
@@ -43,34 +46,15 @@ const meta = { Role: p.intro.Role, Domain: p.domain, Team: p.intro.Team, Year: p
     {Object.entries(p.learnings).map(([h, t]) => <div class="row"><h3>{h}</h3><p>{t}</p></div>)}
   </section>
 </>)}
-  <nav class="pager" aria-label="Projects"><a href={url(prev)}><span class="label">Previous project</span>{prev.title}</a><a href={url(next)}><span class="label">Next project</span>{next.title}</a></nav>
+  <nav class="pager" aria-label="Projects">{full?.pager ? full.pager.map(x => <a href={x.href}><span class="label">{x.label}</span>{x.title}</a>) : <><a href={url(prev)}><span class="label">Previous project</span>{prev.title}</a><a href={url(next)}><span class="label">Next project</span>{next.title}</a></>}</nav>
   <dialog><button class="close" aria-label="Close preview">Close</button><div></div></dialog>
 </Base>
 <script src="../scripts/case.js"></script>
 <style is:global>
 h1.long{font-size:clamp(34px,4.6vw,52px)}dl>div{max-width:240px}.intro{margin-bottom:28px}blockquote{margin-top:28px;max-width:760px}.metrics>div{flex:1 1 200px}[role=tab] small{display:block;font-size:11px;line-height:16px;opacity:.75}
 dl{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}dt{margin-bottom:4px}
-.cover {
-  margin-top: 48px;
-}
-
-.cover .shot {
-  display: block;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  aspect-ratio: 18 / 10;
-}
-
-.cover .shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: scale(1.03);
-}figure{margin:0}figcaption{color:var(--body);margin-top:10px}
-button.shot{font:inherit;cursor:pointer;aspect-ratio:16/10}
+.cover{margin-top:48px}figure{margin:0}figcaption{color:var(--body);margin-top:10px}
+button.shot{font:inherit;cursor:pointer;aspect-ratio:16/10}.pre{white-space:pre-line}dialog .shot.shot img{width:auto;max-width:100%;max-height:82vh;margin:auto}
 .decision{max-width:760px;margin-inline:auto;padding-block:48px;border-top:1px solid var(--line)}.decision:first-of-type{border:0;padding-top:0}
 .decision h4{font:500 18px/28px 'Bricolage Grotesque Variable';margin:28px 0 6px}.decision>figure{margin-top:24px}
 [role=tablist]{display:flex;justify-content:center;margin:12px 0 24px}

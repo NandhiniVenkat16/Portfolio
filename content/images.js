@@ -1,5 +1,4 @@
-// Every path is inside /assets. Add a file with that name, or change the path here.
-// A missing file shows a placeholder. "original" is the filename used in your old HTML page.
+// Every path is inside /assets. To replace an image, add the new file and point its "file" path at it.
 export default {
   "profile": "images/WhatsApp Image 2026-12-23 at 3.43.02 PM.jpeg",
   "hero": {
@@ -8,124 +7,188 @@ export default {
   },
   "covers": {
     "buildx-homes": {
-      "file": "projects/buildx-homes/cover.png",
-      "alt": "Lumina Dashboard Showcase",
-      "original": "gst62vmKSzKaDsMOkOEDag.png"
-    },
-    "secureserve": {
-      "file": "projects/secureserve/cover.png",
-      "alt": "secureserve cover"
+      "file": "projects/buildx-homes/cover.webp",
+      "alt": "Case Study Cover"
     },
     "oncue": {
       "file": "projects/oncue/cover.png",
       "alt": "oncue cover"
+    },
+    "homeowner-app": {
+      "file": "projects/homeowner-app/cover.webp",
+      "alt": "Case Study Cover"
     }
   },
   "buildx-homes": {
     "problem": {
-      "file": "projects/buildx-homes/problem.png",
-      "alt": "Old Interface",
-      "original": "6pY4JTJPXVqgHPWMq2_8XQ.png"
+      "file": "projects/buildx-homes/problem.webp",
+      "alt": "Old Interface"
     },
     "decision-1-before": {
-      "file": "projects/buildx-homes/decision-1-before.png",
-      "alt": "Legacy system used uncontrolled windows that occluded critical order data.",
-      "original": "Movnn4qLhdJTA6KLtFN6Sw.png"
+      "file": "projects/buildx-homes/decision-1-before.webp",
+      "alt": "Before Design 01"
     },
     "decision-1-draft1": {
-      "file": "projects/buildx-homes/decision-1-draft1.png",
-      "alt": "V1 used modals, which blocked the background data and broke the workflow.",
-      "original": "png"
+      "file": "projects/buildx-homes/decision-1-draft1.webp",
+      "alt": "Draft 1 - Decision 01"
     },
     "decision-1-draft2": {
-      "file": "projects/buildx-homes/decision-1-draft2.png",
-      "alt": "V2 used a 50/50 split, but it forced unnecessary scrolling on smaller monitors.",
-      "original": "png(1)"
+      "file": "projects/buildx-homes/decision-1-draft2.webp",
+      "alt": "Draft 2 - Decision 01"
     },
     "decision-1-final": {
-      "file": "projects/buildx-homes/decision-1-final.png",
-      "alt": "The final solution used a \"Snapping Tile\" system that allows for persistent visibility of 4 widgets.",
-      "original": "png(2)"
+      "file": "projects/buildx-homes/decision-1-final.webp",
+      "alt": "Final - Decision 01"
     },
     "decision-2-before": {
-      "file": "projects/buildx-homes/decision-2-before.png",
-      "alt": "Legacy colors lacked sufficient contrast and accessibility for color-blind users.",
-      "original": "png(3)"
+      "file": "projects/buildx-homes/decision-2-before.webp",
+      "alt": "Before Design 02"
     },
     "decision-2-draft1": {
-      "file": "projects/buildx-homes/decision-2-draft1.png",
-      "alt": "V1 used high saturation, which caused massive eye fatigue after 1 hour of use.",
-      "original": "png(4)"
+      "file": "projects/buildx-homes/decision-2-draft1.webp",
+      "alt": "Draft 1 - Decision 02"
     },
     "decision-2-draft2": {
-      "file": "projects/buildx-homes/decision-2-draft2.png",
-      "alt": "V2 used shapes only, which was too slow for traders used to color detection.",
-      "original": "png(5)"
+      "file": "projects/buildx-homes/decision-2-draft2.webp",
+      "alt": "Draft 2 - Decision 02"
     },
     "decision-2-final": {
-      "file": "projects/buildx-homes/decision-2-final.png",
-      "alt": "Final used muted semantic tones with icon reinforcement for high accessibility.",
-      "original": "png(6)"
+      "file": "projects/buildx-homes/decision-2-final.webp",
+      "alt": "Final - Decision 02"
     },
     "decision-3-before": {
-      "file": "projects/buildx-homes/decision-3-before.png",
-      "alt": "30+ checkboxes and dropdowns cluttered the header area.",
-      "original": "png(7)"
+      "file": "projects/buildx-homes/decision-3-before.webp",
+      "alt": "Before Design 03"
     },
     "decision-3-draft1": {
-      "file": "projects/buildx-homes/decision-3-draft1.png",
-      "alt": "Sidebar used too much horizontal space, reducing chart width.",
-      "original": "png(8)"
+      "file": "projects/buildx-homes/decision-3-draft1.webp",
+      "alt": "Draft 1 - Decision 03"
     },
     "decision-3-draft2": {
-      "file": "projects/buildx-homes/decision-3-draft2.png",
-      "alt": "Tags were visually messy and didn't support boolean \"NOT\" queries.",
-      "original": "png(9)"
+      "file": "projects/buildx-homes/decision-3-draft2.webp",
+      "alt": "Draft 2 - Decision 03"
     },
     "decision-3-final": {
-      "file": "projects/buildx-homes/decision-3-final.png",
-      "alt": "Command bar allows traders to type \"BTC vol > 500\" for instant results.",
-      "original": "png(10)"
+      "file": "projects/buildx-homes/decision-3-final.webp",
+      "alt": "Final - Decision 03"
     },
     "decision-4-before": {
-      "file": "projects/buildx-homes/decision-4-before.png",
-      "alt": "Direct touch led to 20% mis-taps on the price axis.",
-      "original": "png(11)"
+      "file": "projects/buildx-homes/decision-4-before.webp",
+      "alt": "Before Design 04"
     },
     "decision-4-draft1": {
-      "file": "projects/buildx-homes/decision-4-draft1.png",
-      "alt": "Steppers were too slow for fast-moving markets.",
-      "original": "png(12)"
+      "file": "projects/buildx-homes/decision-4-draft1.webp",
+      "alt": "Draft 1 - Decision 04"
     },
     "decision-4-draft2": {
-      "file": "projects/buildx-homes/decision-4-draft2.png",
-      "alt": "Joystick lacked the haptic feedback needed for precision.",
-      "original": "png(13)"
+      "file": "projects/buildx-homes/decision-4-draft2.webp",
+      "alt": "Draft 2 - Decision 04"
     },
     "decision-4-final": {
-      "file": "projects/buildx-homes/decision-4-final.png",
-      "alt": "The Offset Cursor puts the indicator 40px above the finger for full visibility.",
-      "original": "png(14)"
+      "file": "projects/buildx-homes/decision-4-final.webp",
+      "alt": "Final - Decision 04"
     },
     "decision-5-before": {
-      "file": "projects/buildx-homes/decision-5-before.png",
-      "alt": "One single bell icon for all 500+ daily notifications.",
-      "original": "png(15)"
+      "file": "projects/buildx-homes/decision-5-before.webp",
+      "alt": "Before Design 05"
     },
     "decision-5-draft1": {
-      "file": "projects/buildx-homes/decision-5-draft1.png",
-      "alt": "Folders required too much manual sorting and management.",
-      "original": "png(16)"
+      "file": "projects/buildx-homes/decision-5-draft1.webp",
+      "alt": "Draft 1 - Decision 05"
     },
     "decision-5-draft2": {
-      "file": "projects/buildx-homes/decision-5-draft2.png",
-      "alt": "Removing social alerts led to users leaving the app for news.",
-      "original": "png(17)"
+      "file": "projects/buildx-homes/decision-5-draft2.webp",
+      "alt": "Draft 2 - Decision 05"
     },
     "decision-5-final": {
-      "file": "projects/buildx-homes/decision-5-final.png",
-      "alt": "Final used 3 tiers (Critical, Insight, Update) with unique sound signatures.",
-      "original": "png(18)"
+      "file": "projects/buildx-homes/decision-5-final.webp",
+      "alt": "Final - Decision 05"
+    }
+  },
+  "homeowner-app": {
+    "decision-1-before": {
+      "file": "projects/homeowner-app/decision-1-before.webp",
+      "alt": "Before Design 01"
+    },
+    "decision-1-draft1": {
+      "file": "projects/homeowner-app/decision-1-draft1.webp",
+      "alt": "Draft 1 - Decision 01"
+    },
+    "decision-1-draft2": {
+      "file": "projects/homeowner-app/decision-1-draft2.webp",
+      "alt": "Draft 2 - Decision 01"
+    },
+    "decision-1-final": {
+      "file": "projects/homeowner-app/decision-1-final.webp",
+      "alt": "Final - Decision 01"
+    },
+    "decision-2-before": {
+      "file": "projects/homeowner-app/decision-2-before.webp",
+      "alt": "Before Design 02"
+    },
+    "decision-2-draft1": {
+      "file": "projects/homeowner-app/decision-2-draft1.webp",
+      "alt": "Draft 1 - Decision 02"
+    },
+    "decision-2-draft2": {
+      "file": "projects/homeowner-app/decision-2-draft2.webp",
+      "alt": "Draft 2 - Decision 02"
+    },
+    "decision-2-final": {
+      "file": "projects/homeowner-app/decision-2-final.webp",
+      "alt": "Final - Decision 02"
+    },
+    "decision-3-before": {
+      "file": "projects/homeowner-app/decision-3-before.webp",
+      "alt": "Before Design 03"
+    },
+    "decision-3-draft1": {
+      "file": "projects/homeowner-app/decision-3-draft1.webp",
+      "alt": "Draft 1 - Decision 03"
+    },
+    "decision-3-draft2": {
+      "file": "projects/homeowner-app/decision-3-draft2.webp",
+      "alt": "Draft 2 - Decision 03"
+    },
+    "decision-3-final": {
+      "file": "projects/homeowner-app/decision-3-final.webp",
+      "alt": "Final - Decision 03"
+    },
+    "decision-4-before": {
+      "file": "projects/homeowner-app/decision-4-before.webp",
+      "alt": "Before Design 04"
+    },
+    "decision-4-draft1": {
+      "file": "projects/homeowner-app/decision-4-draft1.webp",
+      "alt": "Draft 1 - Decision 04"
+    },
+    "decision-4-draft2": {
+      "file": "projects/homeowner-app/decision-4-draft2.webp",
+      "alt": "Draft 2 - Decision 04"
+    },
+    "decision-4-final": {
+      "file": "projects/homeowner-app/decision-4-final.webp",
+      "alt": "Final - Decision 04"
+    },
+    "decision-5-before": {
+      "file": "projects/homeowner-app/decision-5-before.webp",
+      "alt": "Before Design 05"
+    },
+    "decision-5-draft1": {
+      "file": "projects/homeowner-app/decision-5-draft1.webp",
+      "alt": "Draft 1 - Decision 05"
+    },
+    "decision-5-draft2": {
+      "file": "projects/homeowner-app/decision-5-draft2.webp",
+      "alt": "Draft 2 - Decision 05"
+    },
+    "decision-5-final": {
+      "file": "projects/homeowner-app/decision-5-final.webp",
+      "alt": "Final - Decision 05"
+    },
+    "problem": {
+      "file": "projects/homeowner-app/problem.webp",
+      "alt": "The Problem"
     }
   }
 };

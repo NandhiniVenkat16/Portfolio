@@ -35,7 +35,6 @@ $('.decision').forEach((story) => {
 });
 $('[data-zoom]').forEach((b) => (b.onclick = () => {
   const copy = b.cloneNode(true);
-  copy.style.maxHeight = '80vh';
   dlg.lastElementChild.replaceChildren(copy);
   dlg.showModal();
 }));

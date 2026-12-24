@@ -1,10 +1,55 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import notes from '../../content/notes.js';
-import site from '../../content/site.js';
+
+const covers = import.meta.glob('/assets/notes/*.{png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' });
 ---
-<Base title="Notes"><div><div><h1>Design<br />notes</h1></div><div>
-{notes.map(n => <div class="row"><p class="label">{n.date}</p><div><h3>{n.title}</h3><p>{n.excerpt}</p><p class="label">{n.tags?.join(', ')}</p><a href={n.url} target="_blank" rel="noopener">View LinkedIn post</a></div></div>)}
-{!notes.length && <><p class="tag">No notes are listed here yet. My posts are on LinkedIn.</p><a class="link" href={site.linkedin} target="_blank" rel="noopener"><Icon n="external-link" />Visit LinkedIn</a></>}
-</div></div></Base>
+<Base title="Notes">
+  <h1>Design notes</h1>
+  <div class="notes">
+    {notes.map((note, i) => {
+      const src = covers[`/assets/notes/${note.cover}`];
+      const title = note.title || `Post ${i + 1} heading`;
+      return (
+        <article class="note">
+          <div class="note-cover">
+            {src ? <img src={src} alt={`Cover image for ${title}`} loading={i ? 'lazy' : 'eager'} /> : <span>Cover image coming soon</span>}
+          </div>
+          <div>
+            <p class="note-number">{String(i + 1).padStart(2, '0')}</p>
+            <h3>{title}</h3>
+            <p>{note.excerpt || 'Short description coming soon.'}</p>
+            {note.url
+              ? <a class="note-link" href={note.url} target="_blank" rel="noopener noreferrer" aria-label={`Read more about ${title} on LinkedIn (opens in a new tab)`}>Read More ↗</a>
+              : <span class="note-link">Link coming soon</span>}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</Base>
+
+<style>
+  .notes { margin-top: 56px; }
+  .note {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding-block: 48px;
+    border-top: 1px solid var(--line);
+  }
+  .note-cover img { display: block; width: 100%; height: auto; }
+  .note-cover span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+  }
+  .note-number { margin-bottom: 12px; }
+  .note h3 { margin-bottom: 14px; overflow-wrap: anywhere; }
+  .note-link { display: inline-block; margin-top: 20px; }
+  @media (max-width: 720px) {
+    .note { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 36px; }
+  }
+</style>
