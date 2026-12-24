@@ -50,7 +50,26 @@ const meta = { Role: p.intro.Role, Domain: p.domain, Team: p.intro.Team, Year: p
 <style is:global>
 h1.long{font-size:clamp(34px,4.6vw,52px)}dl>div{max-width:240px}.intro{margin-bottom:28px}blockquote{margin-top:28px;max-width:760px}.metrics>div{flex:1 1 200px}[role=tab] small{display:block;font-size:11px;line-height:16px;opacity:.75}
 dl{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}dt{margin-bottom:4px}
-.cover{margin-top:48px}figure{margin:0}figcaption{color:var(--body);margin-top:10px}
+.cover {
+  margin-top: 48px;
+}
+
+.cover .shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 18 / 10;
+}
+
+.cover .shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03);
+}figure{margin:0}figcaption{color:var(--body);margin-top:10px}
 button.shot{font:inherit;cursor:pointer;aspect-ratio:16/10}
 .decision{max-width:760px;margin-inline:auto;padding-block:48px;border-top:1px solid var(--line)}.decision:first-of-type{border:0;padding-top:0}
 .decision h4{font:500 18px/28px 'Bricolage Grotesque Variable';margin:28px 0 6px}.decision>figure{margin-top:24px}
