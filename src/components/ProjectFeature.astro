@@ -2,29 +2,35 @@
 import { img as find } from '../lib/img.js';
 import images from '../../content/images.js';
 import Icon from './Icon.astro';
+
 const { p } = Astro.props;
 const cover = images.covers[p.slug];
 const url = find(cover?.file);
 const href = `/${p.independent ? 'independent' : 'work'}/${p.slug}`;
+const comingSoon = p.slug === 'oncue';
 ---
+
 <article class="work">
-  <a class="shot" href={href} data-cur="Open" aria-label={`${p.title} case study`}>{url ? <img src={url} alt={cover.alt} loading="lazy" /> : <><Icon n="layout-panel-top" />TODO: cover image</>}</a>
-  <div><p class="label">{p.domain}</p><h3>{p.title}</h3><p class="tag">{p.tagline}</p><p>{p.summary}</p><a class="link" href={href}>View case study <Icon n="arrow-right" /></a></div>
+  {comingSoon ? (
+    <div class="shot" aria-label="OnCue case study coming soon">
+      {url ? <img src={url} alt={cover.alt} loading="lazy" /> : <><Icon n="layout-panel-top" />TODO: cover image</>}
+    </div>
+  ) : (
+    <a class="shot" href={href} data-cur="Open" aria-label={`${p.title} case study`}>
+      {url ? <img src={url} alt={cover.alt} loading="lazy" /> : <><Icon n="layout-panel-top" />TODO: cover image</>}
+    </a>
+  )}
+
+  <div>
+    <p class="label">{p.domain}</p>
+    <h3>{p.title}</h3>
+    <p class="tag">{p.tagline}</p>
+    <p>{p.summary}</p>
+
+    {comingSoon ? (
+      <span class="link" aria-disabled="true">Coming Soon</span>
+    ) : (
+      <a class="link" href={href}>View case study <Icon n="arrow-right" /></a>
+    )}
+  </div>
 </article>
-
-<style>
-  .work > a.shot {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-.work > a.shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-</style>
