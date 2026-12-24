@@ -6,43 +6,39 @@ import site from '../../content/site.js';
 const parts = site.headline.split('*');
 ---
 <Base>
-  <div class="hero" style="position:relative;padding-block:24px 48px">
+  <div class="hero">
+    <span class="star star-tl" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M24 2 C27 14 34 21 46 24 C34 27 27 34 24 46 C21 34 14 27 2 24 C14 21 21 14 24 2Z" fill="#f5e878" stroke="#174d83" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="star star-tr" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M24 2 C27 14 34 21 46 24 C34 27 27 34 24 46 C21 34 14 27 2 24 C14 21 21 14 24 2Z" fill="#f5e878" stroke="#174d83" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="star star-bl" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M24 2 C27 14 34 21 46 24 C34 27 27 34 24 46 C21 34 14 27 2 24 C14 21 21 14 24 2Z" fill="#173b55" stroke="#173b55" stroke-width="1.5"/></svg>
+    </span>
+    <span class="star star-br" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M24 2 C27 14 34 21 46 24 C34 27 27 34 24 46 C21 34 14 27 2 24 C14 21 21 14 24 2Z" fill="#ed776c" stroke="#174d83" stroke-width="1.5"/></svg>
+    </span>
+
     <h1 style="max-width:920px">
-  {parts.map((t, i) => {
-    const marker = 'Product Designer';
-    const index = t.indexOf(marker);
-    const content = index >= 0
-      ? <>{t.slice(0, index)}<span class="gradient-text">{marker}</span>{t.slice(index + marker.length)}</>
-      : t;
-    return i % 2 ? <em>{content}</em> : content;
-  })}
-</h1>
-    <p style="margin-top:36px;color:var(--ink)">{site.intro}</p><p style="margin-top:12px">{site.focus}</p>
+      {parts.map((t, i) => {
+        const marker = 'Product Designer';
+        const index = t.indexOf(marker);
+        const content = index >= 0
+          ? <>{t.slice(0, index)}<span class="gradient-text">{marker}</span>{t.slice(index + marker.length)}</>
+          : t;
+        return i % 2 ? <em>{content}</em> : content;
+      })}
+    </h1>
+    <p style="margin-top:36px;color:var(--ink)">{site.intro}</p>
+    <p style="margin-top:12px">{site.focus}</p>
   </div>
   <Projects /><Projects independent /><Career />
 </Base>
+
 <style>
 .gradient-text {
-  background: linear-gradient(
-    to right,
-    #fe77d8,
-    #ec38bc,
-    #7303c0,
-    #03001e
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-.gradient-text {
-  background: linear-gradient(
-    to right,
-    #fe77d8,
-    #ec38bc,
-    #7303c0,
-    #03001e
-  );
+  background: linear-gradient(to right, #fe77d8, #ec38bc, #7303c0, #03001e);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -54,54 +50,79 @@ h1 {
   overflow-wrap: break-word;
 }
 
+.hero {
+  position: relative;
+  padding-block: 24px 48px;
+}
+
+.star {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.star-tl {
+  width: 42px;
+  height: 42px;
+  top: -65px;
+  left: -2%;
+}
+
+.star-tr {
+  width: 48px;
+  height: 48px;
+  top: -75px;
+  right: -2%;
+}
+
+.star-bl {
+  width: 19px;
+  height: 19px;
+  bottom: -8px;
+  left: 0;
+}
+
+.star-br {
+  width: 20px;
+  height: 20px;
+  bottom: -8px;
+  right: 0;
+}
+
 @media (max-width: 600px) {
   h1 {
     font-size: clamp(34px, 8vw, 44px);
   }
-}
-</style>
-<style>
-.hero::before,
-.hero::after {
-  content: '✦  ✧  ✦';
-  position: absolute;
-  pointer-events: none;
-  white-space: pre;
-  line-height: 2;
-  letter-spacing: 12px;
-  background: linear-gradient(135deg, #fe77d8, #ec38bc, #7303c0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
-.hero::before {
-  top: 8px;
-  right: 3%;
-  font-size: clamp(16px, 2.5vw, 30px);
-}
-
-.hero::after {
-  content: '✧  ✦  ✧';
-  bottom: 12px;
-  left: 2%;
-  font-size: clamp(13px, 1.8vw, 22px);
-  letter-spacing: 9px;
-}
-
-@media (max-width: 600px) {
-  .hero::before {
-    top: 0;
-    right: 2%;
-    font-size: 16px;
-    letter-spacing: 6px;
+  .star-tl {
+    width: 27px;
+    height: 27px;
+    top: -38px;
+    left: 0;
   }
 
-  .hero::after {
-    bottom: 0;
-    left: 1%;
-    font-size: 13px;
-    letter-spacing: 5px;
+  .star-tr {
+    width: 30px;
+    height: 30px;
+    top: -42px;
+    right: 0;
+  }
+
+  .star-bl {
+    width: 14px;
+    height: 14px;
+  }
+
+  .star-br {
+    width: 15px;
+    height: 15px;
   }
 }
 </style>
