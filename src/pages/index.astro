@@ -1,5 +1,4 @@
 ---
-import HeroArt from '../components/HeroArt.astro';
 import Base from '../layouts/Base.astro';
 import Projects from '../components/Projects.astro';
 import Career from '../components/Career.astro';
@@ -8,7 +7,6 @@ const parts = site.headline.split('*');
 ---
 <Base>
   <div style="position:relative;padding-block:24px 48px">
-    <HeroArt />
     <h1 style="max-width:920px">
   {parts.map((t, i) => {
     const marker = 'Product Designer';
