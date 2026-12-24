@@ -22,7 +22,7 @@ $('.decision').forEach((story) => {
   const pick = (i) => {
     tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
     panels.forEach((p, j) => (p.hidden = j !== i));
-    burst(tabs[i], tabs[i].dataset.effect === 'celebrate');
+    burst(tabs[i], false);
   };
   tabs.forEach((t, i) => {
     t.onclick = () => pick(i);

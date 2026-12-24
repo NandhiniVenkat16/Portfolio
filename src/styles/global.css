@@ -19,7 +19,7 @@ h2{margin-bottom:40px}h2::after{content:'';flex:1;height:1px;background:var(--li
 .shot{display:grid;place-items:center;align-content:center;gap:10px;width:100%;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);color:var(--body);overflow:hidden}
 /* A filled slot takes the height of its image: no bars, no cropping, no stretching. */
 .shot.shot:has(img){aspect-ratio:auto;display:block}.shot img{display:block;width:100%;height:auto}
-.row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding-block:28px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding-block:28px}
 .row h3{font-size:20px}.row>.label{display:block}ul{color:var(--body);padding-left:16px;max-width:545px}
 .metrics{display:flex;flex-wrap:wrap;gap:40px}.metrics b{display:block;font:500 40px/48px 'Bricolage Grotesque Variable'}
 footer{padding-block:28px calc(112px + env(safe-area-inset-bottom));border-top:1px dotted #aaa;font:12px var(--mono);letter-spacing:.2em;color:#666}
