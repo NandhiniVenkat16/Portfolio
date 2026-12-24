@@ -63,23 +63,45 @@ h1 {
 <style>
 .hero::before,
 .hero::after {
+  content: '✦  ✧  ✦';
   position: absolute;
   pointer-events: none;
-  background: linear-gradient(135deg, #fe77d8, #7303c0);
+  white-space: pre;
+  line-height: 2;
+  letter-spacing: 12px;
+  background: linear-gradient(135deg, #fe77d8, #ec38bc, #7303c0);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+
 .hero::before {
-  content: '✦';
-  right: 9%;
-  top: 8%;
-  font-size: 38px;
-}
-.hero::after {
-  content: '✧';
+  top: 8px;
   right: 3%;
-  top: 34%;
-  font-size: 25px;
+  font-size: clamp(16px, 2.5vw, 30px);
+}
+
+.hero::after {
+  content: '✧  ✦  ✧';
+  bottom: 12px;
+  left: 2%;
+  font-size: clamp(13px, 1.8vw, 22px);
+  letter-spacing: 9px;
+}
+
+@media (max-width: 600px) {
+  .hero::before {
+    top: 0;
+    right: 2%;
+    font-size: 16px;
+    letter-spacing: 6px;
+  }
+
+  .hero::after {
+    bottom: 0;
+    left: 1%;
+    font-size: 13px;
+    letter-spacing: 5px;
+  }
 }
 </style>
