@@ -17,6 +17,8 @@ const { title, description = site.seo.description } = Astro.props;
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title ? `${title} | ${site.name}` : site.seo.title}</title>
   <meta name="description" content={description}>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.png" />
 </head>
 <body>
   <header class="wrap top"><a href="/" aria-label="Home"><img class="avatar" src={photo} alt="" width="40" height="40" /><span class="name">{site.name}</span></a><nav aria-label="Secondary"><a href="/notes">Notes</a><a href={`mailto:${site.email}`}>Email</a><a href="/experience">Resume</a></nav></header>
